@@ -1,0 +1,8 @@
+# database credentials — copy database.php.example → database.php and edit
+config/database.php
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
