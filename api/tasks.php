@@ -52,14 +52,15 @@ try {
             $params[':priority'] = $_GET['priority'];
         }
         if (!empty($_GET['search'])) {
-            $sql .= " AND (title LIKE :search OR description LIKE :search)";
-            $params[':search'] = '%' . $_GET['search'] . '%';
-        }
-        
+            $sql .= " AND (title LIKE :search1 OR description LIKE :search2)";
+            $params[':search1'] = '%' . $_GET['search'] . '%';
+            $params[':search2'] = '%' . $_GET['search'] . '%';
+        }        
         $sql .= " ORDER BY created_at DESC";
         $stmt = $pdo->prepare($sql);
         $stmt->execute($params);
         sendResponse(true, 'Tasks retrieved', $stmt->fetchAll());
+        exit;
         
     } elseif ($method === 'POST') {
         $input = json_decode(file_get_contents('php://input'), true);

@@ -44,6 +44,9 @@ PUT    /api/tasks.php?id=1      - Update task
 DELETE /api/tasks.php?id=1      - Delete task
 ```
 
+## Project Preview
+![Task Manager](./assets/image.png)
+
 ## License
 
 MIT
